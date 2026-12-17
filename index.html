@@ -18,7 +18,7 @@
 }
 body{background:var(--bg);color:var(--text);font-family:'Rajdhani','Hind Siliguri','Noto Sans Bengali',sans-serif;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
 
-/* AMBIENT BACKGROUND — soft blue orb, like the reference glow */
+/* AMBIENT BACKGROUND */
 .bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;}
 .bg::before{
   content:'';position:absolute;top:-8%;left:50%;
@@ -36,7 +36,6 @@ body{background:var(--bg);color:var(--text);font-family:'Rajdhani','Hind Siligur
 @keyframes orbFloat{0%,100%{transform:translateX(-50%) translateY(0) scale(1);}50%{transform:translateX(-50%) translateY(20px) scale(1.05);}}
 @media (prefers-reduced-motion:reduce){.bg::before{animation:none;}}
 
-/* Giant blurred watermark word, echoing the reference's oversized background type */
 .watermark{
   position:absolute;top:14px;left:50%;transform:translateX(-50%);
   width:100vw;text-align:center;pointer-events:none;user-select:none;z-index:0;
@@ -75,7 +74,7 @@ body{background:var(--bg);color:var(--text);font-family:'Rajdhani','Hind Siligur
 .feature-dot{width:6px;height:6px;border-radius:50%;background:var(--red);flex-shrink:0;}
 .feature-dot.blue{background:var(--blue);box-shadow:0 0 8px rgba(62,123,250,0.7);}
 
-/* PLANS — the signature glassmorphic cards */
+/* PLANS */
 .pricing-title{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:16px;text-align:center;}
 .plans{display:flex;flex-direction:column;gap:14px;}
 .plan{
@@ -128,13 +127,28 @@ body{background:var(--bg);color:var(--text);font-family:'Rajdhani','Hind Siligur
 .device-section{margin-top:22px;display:none;}
 .device-section.visible{display:block;}
 .device-label{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:10px;}
-.device-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;}
+.device-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
 .device-btn{background:var(--card);backdrop-filter:blur(16px);border:2px solid var(--border);border-radius:14px;padding:10px 4px;cursor:pointer;transition:all 0.3s;text-align:center;min-width:0;}
 .device-btn:hover{border-color:rgba(127,180,255,0.4);}
 .device-btn.sel{border-color:var(--blue);background:rgba(62,123,250,0.1);}
 .device-btn-num{font-family:'Poppins','Hind Siliguri','Noto Sans Bengali',sans-serif;font-size:18px;font-weight:800;color:#fff;}
 .device-btn-lbl{font-family:'Share Tech Mono',monospace;font-size:9px;color:var(--muted);margin-top:1px;}
 .disc-badge{background:var(--blue);color:#fff;font-family:'Share Tech Mono',monospace;font-size:9px;padding:2px 6px;border-radius:6px;margin-top:4px;display:inline-block;font-weight:700;}
+
+.custom-device-box{display:flex;gap:8px;margin-top:10px;align-items:center;}
+.custom-device-input{
+  flex:1;background:rgba(255,255,255,0.045);border:1px solid var(--border);
+  border-radius:12px;padding:10px 12px;color:#fff;
+  font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif;font-size:13.5px;outline:none;
+}
+.custom-device-input:focus{border-color:var(--blue);}
+.custom-device-btn{
+  background:var(--blue);color:#fff;border:none;border-radius:12px;
+  padding:10px 16px;font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif;
+  font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;transition:opacity 0.2s;
+}
+.custom-device-btn:hover{opacity:0.9;}
+
 .disc-info{background:rgba(62,123,250,0.08);border:1px solid rgba(62,123,250,0.25);border-radius:14px;padding:11px 14px;margin-top:12px;display:none;}
 .disc-info.show{display:block;}
 .disc-info-text{font-family:'Share Tech Mono','Hind Siliguri','Noto Sans Bengali',monospace;font-size:12px;color:var(--blue-2);letter-spacing:1px;}
@@ -194,7 +208,6 @@ body{background:var(--bg);color:var(--text);font-family:'Rajdhani','Hind Siligur
 .toast.show{opacity:1;}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px;}
 
-/* ICONS — replacing emoji with a consistent line-icon set */
 .icon{width:1em;height:1em;display:inline-block;vertical-align:-0.15em;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;}
 .icon-dot{fill:currentColor;stroke:none;}
 </style>
@@ -232,7 +245,6 @@ body{background:var(--bg);color:var(--text);font-family:'Rajdhani','Hind Siligur
   <!-- STEP 2: PACKAGE -->
   <div class="divider"><div class="divider-line"></div><div class="divider-text">STEP 2 · প্যাকেজ সিলেক্ট করুন</div><div class="divider-line"></div></div>
 
-  <!-- ===== AUTOMATION APP PLANS ===== -->
   <div id="macroPlansWrap">
     <div class="pricing-title" style="color:var(--blue-2);"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg> Bot প্যাকেজ</div>
     <div class="plans" id="macroPlans">
@@ -313,6 +325,10 @@ body{background:var(--bg);color:var(--text);font-family:'Rajdhani','Hind Siligur
         <div class="device-btn-num">৩</div><div class="device-btn-lbl">DEVICE</div>
         <div class="disc-badge">-১৫%</div>
       </div>
+      <div class="device-btn" onclick="selectDevice(this,4,20)">
+        <div class="device-btn-num">৪</div><div class="device-btn-lbl">DEVICE</div>
+        <div class="disc-badge">-২০%</div>
+      </div>
       <div class="device-btn" onclick="selectDevice(this,5,25)">
         <div class="device-btn-num">৫</div><div class="device-btn-lbl">DEVICE</div>
         <div class="disc-badge">-২৫%</div>
@@ -322,6 +338,12 @@ body{background:var(--bg);color:var(--text);font-family:'Rajdhani','Hind Siligur
         <div class="disc-badge">-৩৫%</div>
       </div>
     </div>
+
+    <div class="custom-device-box">
+      <input type="number" id="customDevInput" class="custom-device-input" min="1" max="100" placeholder="অন্য সংখ্যা লিখুন (যেমন: ৪, ৬, ৭, ৮+)">
+      <button type="button" class="custom-device-btn" onclick="applyCustomDevice()">সিলেক্ট করুন</button>
+    </div>
+
     <div class="disc-info" id="discInfo">
       <div class="disc-info-text" id="discText"></div>
     </div>
@@ -374,7 +396,6 @@ body{background:var(--bg);color:var(--text);font-family:'Rajdhani','Hind Siligur
         <input type="hidden" name="device_count" id="hDevices" value="১টি">
         <input type="hidden" name="discount" id="hDiscount" value="০%">
 
-        <!-- Extra fields for Referral/Free only -->
         <div id="extraVerifyFields" style="display:none;">
           <div class="field">
             <label>আপনার নাম *</label>
@@ -440,15 +461,15 @@ body{background:var(--bg);color:var(--text);font-family:'Rajdhani','Hind Siligur
               </label>
             </div>
           </div>
-      <div class="payment-box" id="payBox" style="display:none;">
-        <div class="payment-title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg> পেমেন্ট করুন</div>
-        <div class="payment-row">
-          <span class="payment-label" id="payLabel">bKash / Nagad</span>
-          <span class="payment-number" id="payNum">01618042229</span>
-          <button type="button" class="copy-btn" onclick="copyText('payNum')">COPY</button>
-        </div>
-        <div class="payment-amount">সেন্ড মানি: <span id="payAmt">-</span> টাকা</div>
-      </div>
+          <div class="payment-box" id="payBox" style="display:none;">
+            <div class="payment-title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg> পেমেন্ট করুন</div>
+            <div class="payment-row">
+              <span class="payment-label" id="payLabel">bKash / Nagad</span>
+              <span class="payment-number" id="payNum">01618042229</span>
+              <button type="button" class="copy-btn" onclick="copyText('payNum')">COPY</button>
+            </div>
+            <div class="payment-amount">সেন্ড মানি: <span id="payAmt">-</span> টাকা</div>
+          </div>
 
           <div class="field">
             <label>যে নম্বর থেকে টাকা পাঠিয়েছেন *</label>
@@ -470,7 +491,7 @@ body{background:var(--bg);color:var(--text);font-family:'Rajdhani','Hind Siligur
     </div>
   </div>
 
-  <!-- VIDEO & EXCHANGE -->
+  <!-- VIDEO & CONTACT -->
   <div class="divider"><div class="divider-line"></div><div class="divider-text">Setup Guide</div><div class="divider-line"></div></div>
   <div class="video-card">
     <div class="video-title">▸ কীভাবে Bot Setup করবেন?</div>
@@ -512,6 +533,15 @@ var isFreeTrial = false;
 var isReferral = false;
 function bn(x){return String(x).replace(/\d/g,function(d){return '০১২৩৪৫৬৭৮৯'[d];});}
 
+function getDiscountForCount(count) {
+  if (count >= 10) return 35;
+  if (count >= 5) return 25;
+  if (count >= 4) return 20;
+  if (count >= 3) return 15;
+  if (count >= 2) return 5;
+  return 0;
+}
+
 function selectPlan(el) {
   var container = document.getElementById('macroPlans');
   container.querySelectorAll('.plan').forEach(p => p.classList.remove('selected'));
@@ -530,21 +560,14 @@ function selectPlan(el) {
     label: el.dataset.label || ''
   };
 
-  // Show device section (hide for referral 1-day plan, free plan and free trial)
   if (!isReferral && !isFree && !isFreeTrial) {
-    var devSec = document.getElementById('deviceSection');
-    devSec.classList.add('visible');
-    var devBtns = devSec.querySelectorAll('.device-btn');
-    // Unlock all device buttons
-    devBtns.forEach(b => {
-      b.style.opacity = '';
-      b.style.pointerEvents = '';
-    });
+    document.getElementById('deviceSection').classList.add('visible');
   } else {
     document.getElementById('deviceSection').classList.remove('visible');
     curDevices = 1; curDiscount = 0;
+    document.getElementById('hDevices').value = '১টি';
+    document.getElementById('hDiscount').value = '০%';
   }
-
 
   refreshOrder();
   var sec = document.getElementById('orderSection');
@@ -554,7 +577,7 @@ function selectPlan(el) {
 
 function selectDevice(el, count, discPct) {
   document.getElementById('deviceSection').querySelectorAll('.device-btn').forEach(b => b.classList.remove('sel'));
-  el.classList.add('sel');
+  if (el) el.classList.add('sel');
   curDevices = count;
   curDiscount = discPct;
 
@@ -572,10 +595,20 @@ function selectDevice(el, count, discPct) {
   if (curPlan) refreshOrder();
 }
 
+function applyCustomDevice() {
+  var input = document.getElementById('customDevInput');
+  var val = parseInt(input.value, 10);
+  if (!val || val < 1 || val > 100) {
+    alert('⚠ ১ থেকে ১০০ এর মধ্যে সঠিক ডিভাইস সংখ্যা লিখুন');
+    return;
+  }
+  var disc = getDiscountForCount(val);
+  selectDevice(null, val, disc);
+}
+
 function refreshOrder() {
   if (!curPlan) return;
 
-  // Calculate final price
   var base = curPlan.price;
   var total = base;
   if (!isFree && curDevices > 1) {
@@ -590,7 +623,6 @@ function refreshOrder() {
   var devLbl = curDevices > 1 ? bn(curDevices) + 'টি Device Key' + (curDiscount > 0 ? ' · ' + bn(curDiscount) + '% ছাড়' : '') : '';
   document.getElementById('selDevLabel').textContent = devLbl;
 
-  // Show extra verify fields for referral/free/freeTrial
   document.getElementById('extraVerifyFields').style.display = (isFree || isFreeTrial || isReferral) ? 'block' : 'none';
 
   if (isFree || isFreeTrial) {
